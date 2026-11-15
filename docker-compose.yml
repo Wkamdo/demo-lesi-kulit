@@ -1,0 +1,15 @@
+services:
+  streamlit-lesi-kulit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: skripsi-lesi-kulit-web
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./weights:/app/weights:ro
+      - ./samples:/app/samples:ro
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TF_ENABLE_ONEDNN_OPTS=0

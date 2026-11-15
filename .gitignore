@@ -1,0 +1,17 @@
+# Bobot model tidak disertakan di repo ini — diunduh dari Hugging Face Hub.
+# Lihat README (bagian "Bobot model").
+weights/
+weights-ramping/
+*.weights.h5
+
+# Cadangan lokal & cache Python
+*.bak
+*.bak-*
+__pycache__/
+*.py[cod]
+
+# Virtualenv & kredensial (jangan pernah di-commit)
+venv/
+.venv/
+.env
+.streamlit/secrets.toml
