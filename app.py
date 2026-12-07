@@ -110,21 +110,25 @@ with st.sidebar:
             img_input = Image.open(uploaded_file).convert("RGB")
             label_info = f"File: {uploaded_file.name}"
     else:
-        sample_files = sorted(glob.glob("samples/*.jpg"))
+        sample_files = sorted(glob.glob("samples-test/*.jpg"))
         if sample_files:
             sample_names = [os.path.basename(f) for f in sample_files]
             sample_choice = st.selectbox(
                 "Pilih Sampel Citra Uji:",
                 options=sample_names,
-                index=1  # buka demo dengan kasus yang model klasifikasi BENAR (bcc),
-                         # bukan default lama (4_mel -> 90% diprediksi NV). Ketujuh
-                         # sampel tetap bisa dipilih; jangan klaim 7/7 benar.
+                index=1  # buka demo dengan kasus yang model klasifikasi BENAR (bcc).
+                         # Ketujuh citra tetap bisa dipilih; jangan klaim 7/7 benar.
             )
-            selected_path = os.path.join("samples", sample_choice)
+            selected_path = os.path.join("samples-test", sample_choice)
             img_input = Image.open(selected_path).convert("RGB")
             label_info = f"Sampel Uji: {sample_choice}"
+            st.caption(
+                "Ketujuh sampel berasal dari **testing set** (tidak dipakai saat pelatihan). "
+                "Sebagian prediksinya bisa salah — itu keterbatasan model yang tampak juga pada "
+                "confusion matrix di Bab IV, bukan kesalahan aplikasi."
+            )
         else:
-            st.warning("Folder `samples/` kosong.")
+            st.warning("Folder `samples-test/` kosong.")
             
     st.markdown("---")
     st.caption("Skripsi: Klasifikasi Multi-Kelas Lesi Kulit HAM10000 dengan EfficientNetB4 dan Explainable AI (Grad-CAM)")

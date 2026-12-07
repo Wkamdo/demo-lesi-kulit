@@ -8,6 +8,7 @@ services:
       - "8501:8501"
     volumes:
       - ./weights:/app/weights:ro
+      - ./samples-test:/app/samples-test:ro
       - ./samples:/app/samples:ro
     restart: unless-stopped
     environment:

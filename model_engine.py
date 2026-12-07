@@ -90,11 +90,18 @@ CLASS_DETAILS = {
 
 
 def bangun_arsitektur():
-    """Membangun arsitektur EfficientNetB4 sesuai proposal skripsi."""
+    """Membangun arsitektur EfficientNetB4 sesuai proposal skripsi.
+
+    `weights="imagenet"` WAJIB, bukan `None`: dengan `None` Keras tidak membangun
+    lapisan input Rescaling yang ada pada model hasil pelatihan (backbone 474 vs
+    475 layer), sehingga `load_weights()` memetakan bobot ke graf yang berbeda dan
+    akurasi jatuh dari 0,8176 ke 0,6223 walau tanpa error. Bobot asli tetap ditimpa
+    oleh berkas .weights.h5 setelahnya.
+    """
     base = tf.keras.applications.EfficientNetB4(
         input_shape=(IMG_SIZE, IMG_SIZE, 3),
         include_top=False,
-        weights=None
+        weights="imagenet"
     )
     base.trainable = True
     inp = tf.keras.Input((IMG_SIZE, IMG_SIZE, 3))

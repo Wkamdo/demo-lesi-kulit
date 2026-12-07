@@ -97,9 +97,31 @@ class UjiSiapkanBobot(unittest.TestCase):
         self.assertIn("FileNotFoundError", sumber)     # fallback path tetap ada
 
 
+class UjiArsitektur(unittest.TestCase):
+    def test_backbone_dibangun_dengan_bobot_pratlatih(self):
+        # weights=None membuat Keras melewati lapisan Rescaling input (474 vs 475 layer pada
+        # model hasil pelatihan), sehingga load_weights() menaruh bobot ke graf lain TANPA
+        # error: akurasi jatuh 0,8176 -> 0,6223. Jangan dikembalikan ke None.
+        sumber = Path(DIR, "model_engine.py").read_text(encoding="utf-8")
+        badan = sumber.split("def bangun_arsitektur")[1].split("\ndef ")[0]
+        self.assertTrue('weights="imagenet"' in badan and "weights=None" not in badan,
+                        'bangun_arsitektur() wajib weights="imagenet"')
+
+
 class UjiKebersihanRepo(unittest.TestCase):
     def test_tidak_ada_berkas_cadangan(self):
         self.assertFalse(os.path.exists(os.path.join(DIR, "app.py.bak-sebelum-label-jujur")))
+
+    def test_demo_memakai_citra_uji(self):
+        # Revisi penguji: demo tidak boleh menampilkan citra latih. app.py wajib membaca
+        # samples-test/ (7 citra testing set), bukan samples/ (7 citra training set).
+        sumber = Path(DIR, "app.py").read_text(encoding="utf-8")
+        self.assertIn('glob.glob("samples-test/*.jpg")', sumber)
+        self.assertNotIn('glob.glob("samples/*.jpg")', sumber)
+        self.assertNotIn('os.path.join("samples", sample_choice)', sumber)
+        for nama in os.listdir(os.path.join(DIR, "samples-test")):
+            self.assertTrue(nama.lower().endswith((".jpg", ".jpeg", ".png")), nama)
+        self.assertEqual(len(os.listdir(os.path.join(DIR, "samples-test"))), 7)
 
     def test_tidak_ada_berkas_cache_yang_lolos_ke_commit(self):
         # __pycache__ memang bisa muncul saat menjalankan uji; yang penting .gitignore menutupnya
