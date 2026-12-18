@@ -114,14 +114,14 @@ class UjiKebersihanRepo(unittest.TestCase):
 
     def test_demo_memakai_citra_uji(self):
         # Revisi penguji: demo tidak boleh menampilkan citra latih. app.py wajib membaca
-        # samples-test/ (7 citra testing set), bukan samples/ (7 citra training set).
+        # samples-test/ (28 citra testing set), bukan samples/ (7 citra training set).
         sumber = Path(DIR, "app.py").read_text(encoding="utf-8")
         self.assertIn('glob.glob("samples-test/*.jpg")', sumber)
         self.assertNotIn('glob.glob("samples/*.jpg")', sumber)
         self.assertNotIn('os.path.join("samples", sample_choice)', sumber)
         for nama in os.listdir(os.path.join(DIR, "samples-test")):
             self.assertTrue(nama.lower().endswith((".jpg", ".jpeg", ".png")), nama)
-        self.assertEqual(len(os.listdir(os.path.join(DIR, "samples-test"))), 7)
+        self.assertEqual(len(os.listdir(os.path.join(DIR, "samples-test"))), 28)
 
     def test_tidak_ada_berkas_cache_yang_lolos_ke_commit(self):
         # __pycache__ memang bisa muncul saat menjalankan uji; yang penting .gitignore menutupnya

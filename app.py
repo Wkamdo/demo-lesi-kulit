@@ -116,14 +116,14 @@ with st.sidebar:
             sample_choice = st.selectbox(
                 "Pilih Sampel Citra Uji:",
                 options=sample_names,
-                index=1  # buka demo dengan kasus yang model klasifikasi BENAR (bcc).
-                         # Ketujuh citra tetap bisa dipilih; jangan klaim 7/7 benar.
+                index=4  # buka demo dengan kasus yang model klasifikasi BENAR (bcc).
+                         # Semua citra uji tetap bisa dipilih; jangan klaim semuanya benar.
             )
             selected_path = os.path.join("samples-test", sample_choice)
             img_input = Image.open(selected_path).convert("RGB")
             label_info = f"Sampel Uji: {sample_choice}"
             st.caption(
-                "Ketujuh sampel berasal dari **testing set** (tidak dipakai saat pelatihan). "
+                "Semua sampel berasal dari **testing set** (tidak dipakai saat pelatihan). "
                 "Sebagian prediksinya bisa salah — itu keterbatasan model yang tampak juga pada "
                 "confusion matrix di Bab IV, bukan kesalahan aplikasi."
             )

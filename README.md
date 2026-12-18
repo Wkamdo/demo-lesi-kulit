@@ -23,10 +23,10 @@ Aplikasi berbasis web ini dibuat menggunakan **Streamlit** dan **TensorFlow/Kera
    - Menghasilkan heatmap atensi berwarna yang dioverlay di atas foto lesi kulit untuk menunjukkan fitur apa yang dilihat model dalam mendiagnosis.
 4. **Distribusi Probabilitas 7 Kelas:**
    - Tabel dan bar chart interaktif untuk melihat persentase keyakinan model terhadap seluruh 7 kelas lesi kulit (Melanoma, Basal Cell Carcinoma, Actinic Keratoses, Benign Keratosis, Dermatofibroma, Melanocytic Nevi, Vascular Lesion).
-5. **Sudah Disertakan 7 Sampel Citra Uji HAM10000:**
-   - Penguji tidak perlu mencari foto sendiri; sudah disediakan 1 contoh foto nyata untuk masing-masing kelas di folder `samples-test/` yang bisa langsung dipilih dari menu dropdown.
-   - Ketujuh citra itu diambil dari testing set (tidak pernah dipakai saat pelatihan), jadi demo menunjukkan performa model pada data uji yang sebenarnya.
-   - Sebagian dari tujuh citra itu memang diprediksi salah oleh model (mis. melanoma terbaca sebagai nevi/keratosis) — itu keterbatasan model yang juga terlihat pada confusion matrix di Bab IV, bukan bug aplikasi.
+5. **Sudah Disertakan 28 Sampel Citra Uji HAM10000:**
+   - Penguji tidak perlu mencari foto sendiri; sudah disediakan 4 contoh foto nyata untuk masing-masing kelas (total 28 citra) di folder `samples-test/` yang bisa langsung dipilih dari menu dropdown.
+   - Ke-28 citra itu diambil dari testing set (tidak pernah dipakai saat pelatihan), jadi demo menunjukkan performa model pada data uji yang sebenarnya.
+   - Sebagian citra itu memang diprediksi salah oleh model (mis. melanoma terbaca sebagai nevi/keratosis) — itu keterbatasan model yang juga terlihat pada confusion matrix di Bab IV, bukan bug aplikasi.
 
 ---
 
@@ -91,7 +91,7 @@ streamlit-lesi-kulit/
 ├── docker-compose.yml          # Konfigurasi container service
 ├── run.sh                      # Skrip peluncur cepat (Linux/WSL)
 ├── run.bat                     # Skrip peluncur cepat (Windows)
-├── samples-test/               # 7 sampel citra UJI HAM10000 yang dipakai demo (akiec, bcc, bkl, df, mel, nv, vasc)
+├── samples-test/               # 28 sampel citra UJI HAM10000 yang dipakai demo (4 per kelas: akiec, bcc, bkl, df, mel, nv, vasc)
 ├── samples/                    # 7 citra LATIH (tidak dipakai demo; disimpan hanya sebagai arsip)
 ├── tests/                      # Uji logika pemuatan bobot (tanpa TensorFlow)
 ├── Makefile                    # make test / make run / make docker
